@@ -50,6 +50,15 @@ iOS 不支援自動安裝提示，需手動加入：
 
 安裝後，主畫面會出現獨立的測驗圖示，點開後沒有網址列，且離線也能開啟（題庫已內建於程式中，不需要每次連網）。
 
+## 雙題庫切換（iPAS ／ ISC2 CC）
+
+畫面上方新增了題庫切換頁籤：
+
+- **iPAS 資安中級** — `questions.json`，官方歷屆公告試題，知識節點沿用 CIA → Risk → IAM → Control → Defense → Monitoring → Response
+- **ISC2 CC 入門** — `questions-isc2-cc.json`，依 ISC2 官方公開的 *Certified in Cybersecurity (CC) Exam Outline*（isc2.org）五大領域自行撰寫的**原創練習題**（D1安全原則／D2 BC-DR-IR／D3存取控制／D4網路安全／D5資安維運）
+
+**重要：ISC2 CC 這組題目不是真實考題。** ISC2 官方基於保密協議，不會公開任何真實試題或題庫，網路上聲稱「ISC2官方題庫」的網站多為第三方付費練習題或違規外流內容，本專案不採用那些來源。這 12 題是我依 ISC2 公開的考試大綱主題自行編寫，用途是讓你熟悉大綱涵蓋的概念與出題邏輯，正式應考仍請以 ISC2 官方讀物（Official Study Guide／Official Practice Tests）與 isc2.org 公告的考試大綱為準。
+
 ## 題庫更新機制（questions.json）
 
 題庫已經從 `index.html` 抽出成獨立的 **`questions.json`**。App 每次開啟、以及每次按「重新測驗」時，

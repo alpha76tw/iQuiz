@@ -311,14 +311,40 @@
     background:transparent; color:var(--muted); border:1px solid var(--border);
     padding:8px 10px; margin-left:6px;
   }
+
+  .track-switch{
+    display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;
+  }
+  .track-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.02em;
+    padding:8px 14px;
+    border-radius:100px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--muted);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .track-btn:hover{border-color:#3A4150;}
+  .track-btn.active{
+    border-color:var(--amber);
+    color:var(--amber);
+    background:rgba(232,163,61,0.08);
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="eyebrow">iPAS 資訊安全工程師・中級・官方歷屆試題版</div>
-  <h1>資安知識鏈快篩</h1>
-  <p class="sub">題庫取自 iPAS 資訊安全工程師中級歷次「資訊安全防護實務」公告試題（111～114年，共17題題庫池）。每次測驗會隨機抽出12題並打亂順序，按「重新測驗」可再抽一組不同組合。沿著 CIA → Risk → IAM → Control → Defense → Monitoring → Response 知識鏈標示每題所屬節點。</p>
+  <div class="eyebrow" id="eyebrow">iPAS 資訊安全工程師・中級・官方歷屆試題版</div>
+  <h1 id="mainTitle">資安知識鏈快篩</h1>
+  <p class="sub" id="subText">題庫取自 iPAS 資訊安全工程師中級歷次「資訊安全防護實務」公告試題（111～114年，共17題題庫池）。每次測驗會隨機抽出12題並打亂順序，按「重新測驗」可再抽一組不同組合。沿著 CIA → Risk → IAM → Control → Defense → Monitoring → Response 知識鏈標示每題所屬節點。</p>
+
+  <div class="track-switch" id="trackSwitch">
+    <button class="track-btn" data-track="ipas">iPAS 資安中級</button>
+    <button class="track-btn" data-track="isc2cc">ISC2 CC 入門</button>
+  </div>
 
   <div class="install-banner" id="installBanner">
     <div class="txt">將此測驗<b>安裝到主畫面</b>，之後就能像 App 一樣單獨開啟、離線使用。</div>
@@ -331,8 +357,8 @@
   <div class="chain" id="chain"></div>
 
   <div id="loadingArea" class="card" style="text-align:center; padding:40px 20px;">
-    <div style="font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); letter-spacing:0.08em;">
-      正在載入題庫 questions.json ...
+    <div style="font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); letter-spacing:0.08em;" id="loadingText">
+      正在載入題庫 ...
     </div>
   </div>
 
@@ -377,13 +403,43 @@
 
   <div id="endArea" style="display:none;"></div>
 
-  <footer class="note">題目取材自 iPAS 資訊安全工程師中級「資訊安全防護實務」歷次公告試題（111～114年），知識點與陷阱說明為整理後之自撰解析<br>正式應考請以 ipas.org.tw／ipd.nat.gov.tw 公告之官方簡章與試題為準</footer>
+  <footer class="note" id="appFooter">題目取材自 iPAS 資訊安全工程師中級「資訊安全防護實務」歷次公告試題（111～114年），知識點與陷阱說明為整理後之自撰解析<br>正式應考請以 ipas.org.tw／ipd.nat.gov.tw 公告之官方簡章與試題為準</footer>
 </div>
 
 <script>
-const STAGES = ["CIA","Risk","IAM","Control","Defense","Monitoring","Response"];
+const TRACKS = {
+  ipas: {
+    key: "ipas",
+    label: "iPAS 資安中級",
+    eyebrow: "iPAS 資訊安全工程師・中級・官方歷屆試題版",
+    title: "資安知識鏈快篩",
+    sub: "題庫取自 iPAS 資訊安全工程師中級歷次「資訊安全防護實務」公告試題（111～114年，共17題題庫池）。每次測驗會隨機抽出12題並打亂順序，按「重新測驗」可再抽一組不同組合。沿著 CIA → Risk → IAM → Control → Defense → Monitoring → Response 知識鏈標示每題所屬節點。",
+    footer: "題目取材自 iPAS 資訊安全工程師中級「資訊安全防護實務」歷次公告試題（111～114年），知識點與陷阱說明為整理後之自撰解析<br>正式應考請以 ipas.org.tw／ipd.nat.gov.tw 公告之官方簡章與試題為準",
+    file: "./questions.json",
+    stages: ["CIA","Risk","IAM","Control","Defense","Monitoring","Response"],
+    stageLabels: {}
+  },
+  isc2cc: {
+    key: "isc2cc",
+    label: "ISC2 CC 入門",
+    eyebrow: "ISC2 Certified in Cybersecurity（CC）・依官方考試大綱自製練習題",
+    title: "CC 五大領域快篩",
+    sub: "題庫依 ISC2 官方公告之 CC Exam Outline（5大領域，isc2.org 公開文件）自行撰寫的練習題，並非真實考題——ISC2 正式試題受保密協議保護，官方不會對外公開題庫。每次測驗隨機抽題並打亂順序。",
+    footer: "題目依 ISC2 官方 Certified in Cybersecurity (CC) Exam Outline（isc2.org 公開之考試大綱）自行撰寫，僅供練習，非真實試題，亦非 ISC2 官方產品<br>正式應考請以 isc2.org 公告之考試大綱與官方準備資源為準",
+    file: "./questions-isc2-cc.json",
+    stages: ["D1","D2","D3","D4","D5"],
+    stageLabels: { D1:"安全原則", D2:"BC/DR/IR", D3:"存取控制", D4:"網路安全", D5:"資安維運" }
+  }
+};
 
-let QUESTION_POOL = []; // loaded at runtime from questions.json
+let currentTrack = TRACKS.ipas;
+let STAGES = currentTrack.stages;
+
+function stageLabel(stage){
+  return (currentTrack.stageLabels && currentTrack.stageLabels[stage]) || stage;
+}
+
+let QUESTION_POOL = []; // loaded at runtime from the active track's JSON file
 
 const ROUND_SIZE = 12; // 每輪抽出的題數，可調整
 
@@ -417,7 +473,7 @@ function renderChain(){
     const doneStages = new Set(results.map(r=>r.stage));
     if(stage === q.stage) node.classList.add('active');
     else if(doneStages.has(stage) && !QUESTIONS.slice(current).some(x=>x.stage===stage)) node.classList.add('done');
-    node.innerHTML = '<div class="line"></div><div class="dot"></div><div class="label">'+stage+'</div>';
+    node.innerHTML = '<div class="line"></div><div class="dot"></div><div class="label">'+stageLabel(stage)+'</div>';
     chainEl.appendChild(node);
   });
 }
@@ -430,7 +486,7 @@ function renderQuestion(){
   document.getElementById('qScore').textContent = `已答對 ${score} 題`;
   document.getElementById('progressFill').style.width = (current/QUESTIONS.length*100)+'%';
   document.getElementById('qType').textContent = q.type === 'multi' ? '複選' : '單選';
-  document.getElementById('qTopic').textContent = q.stage;
+  document.getElementById('qTopic').textContent = stageLabel(q.stage);
   document.getElementById('qSource').textContent = q.source || '';
   document.getElementById('qText').textContent = q.q;
 
@@ -519,9 +575,9 @@ function showEnd(){
     const {c,t} = byStage[s];
     if(t===0) return;
     const p = Math.round(c/t*100);
-    if(p < 60) weakStages.push(s);
+    if(p < 60) weakStages.push(stageLabel(s));
     bdHtml += `<div class="bd-row">
-      <div class="bd-label">${s}</div>
+      <div class="bd-label">${stageLabel(s)}</div>
       <div class="bd-bar"><div class="bd-fill ${p<60?'weak':''}" style="width:${p}%"></div></div>
       <div class="bd-frac">${c}/${t}</div>
     </div>`;
@@ -545,7 +601,7 @@ function showEnd(){
         </div>
       </div>
       <div class="end-title">本輪快篩完成</div>
-      <p class="end-desc">依照知識鏈 CIA → Risk → IAM → Control → Defense → Monitoring → Response 統計各節點正確率</p>
+      <p class="end-desc">依照${currentTrack.label}知識節點（${STAGES.map(stageLabel).join(' → ')}）統計各節點正確率</p>
       <div class="breakdown">${bdHtml}</div>
       ${weakHtml}
       <button class="btn btn-ghost" id="restartBtn">重新測驗</button>
@@ -556,8 +612,8 @@ function showEnd(){
   });
 }
 
-async function loadQuestionPool(){
-  const res = await fetch('./questions.json', { cache: 'no-store' });
+async function loadQuestionPool(track){
+  const res = await fetch(track.file, { cache: 'no-store' });
   if(!res.ok) throw new Error('HTTP ' + res.status);
   const data = await res.json();
   if(!Array.isArray(data.questions) || data.questions.length === 0){
@@ -566,13 +622,27 @@ async function loadQuestionPool(){
   return data.questions;
 }
 
-async function boot(){
+function applyTrackText(track){
+  document.getElementById('eyebrow').textContent = track.eyebrow;
+  document.getElementById('mainTitle').textContent = track.title;
+  document.getElementById('subText').textContent = track.sub;
+  document.getElementById('appFooter').innerHTML = track.footer;
+  document.querySelectorAll('.track-btn').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.track === track.key);
+  });
+}
+
+async function boot(trackKey){
+  if(trackKey && TRACKS[trackKey]) currentTrack = TRACKS[trackKey];
+  STAGES = currentTrack.stages;
+  applyTrackText(currentTrack);
+
   document.getElementById('loadingArea').style.display = 'block';
   document.getElementById('errorArea').style.display = 'none';
   document.getElementById('quizArea').style.display = 'none';
   document.getElementById('endArea').style.display = 'none';
   try{
-    QUESTION_POOL = await loadQuestionPool();
+    QUESTION_POOL = await loadQuestionPool(currentTrack);
     QUESTIONS = drawQuestions();
     current = 0; score = 0; results.length = 0;
     document.getElementById('loadingArea').style.display = 'none';
@@ -585,7 +655,14 @@ async function boot(){
   }
 }
 
-document.getElementById('retryLoad').addEventListener('click', boot);
+document.getElementById('retryLoad').addEventListener('click', ()=>boot());
+
+document.querySelectorAll('.track-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    if(btn.dataset.track === currentTrack.key) return;
+    boot(btn.dataset.track);
+  });
+});
 
 boot();
 
