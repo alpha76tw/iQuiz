@@ -50,7 +50,54 @@ iOS 不支援自動安裝提示，需手動加入：
 
 安裝後，主畫面會出現獨立的測驗圖示，點開後沒有網址列，且離線也能開啟（題庫已內建於程式中，不需要每次連網）。
 
-## 之後想更新題庫怎麼辦？
+## 題庫更新機制（questions.json）
+
+題庫已經從 `index.html` 抽出成獨立的 **`questions.json`**。App 每次開啟、以及每次按「重新測驗」時，
+都會用 `fetch('./questions.json')` 重新讀取一次這個檔案——所以只要換掉 `questions.json`，
+不需要碰 `index.html`，也不需要重新部署整個網站。
+
+### 為什麼不能直接連 iPAS 或 ISC2 官網即時抓題？
+- **iPAS**（ipas.org.tw）的 robots.txt 禁止自動化存取，且歷屆試題是不定期公告的 PDF，沒有開放 API，
+  瀏覽器端 JS 也無法跨網域讀取（該站未開放 CORS）。
+- **ISC2** 是完全不同的國際證照機構（CISSP／SSCP 等），跟台灣 iPAS 資安工程師證照無關；
+  且 ISC2 正式考題受保密協議約束，官方不會公開真實題庫。
+- 這是純前端靜態網站（GitHub Pages），沒有後端伺服器可以代為繞過跨網域限制。
+
+所以實務上可行的做法，是把「連到官方網站抓題」簡化成「連到你自己 GitHub Pages 上的 `questions.json`」。
+以後有新公告的官方歷屆試題，把新題目整理好的 `questions.json` 拿去替換舊檔即可。
+
+### 在 GitHub 上更新 questions.json（不用重新部署）
+1. 到 repo 頁面，點開 `questions.json`
+2. 點右上角鉛筆圖示（Edit this file）
+3. 貼上新的內容 → 下方 **Commit changes**
+4. 存檔後幾秒到 1 分鐘內，GitHub Pages 網站就會是最新內容（App 內建的 Service Worker 會在背景自動抓新版本並快取，下次開啟或重新整理即可看到更新）
+
+### questions.json 格式
+```json
+{
+  "version": 1,
+  "updated": "2026-08-27",
+  "questions": [
+    {
+      "stage": "Risk",
+      "source": "111年 資訊安全防護實務・單選",
+      "type": "single",
+      "q": "題目文字...",
+      "options": ["選項1","選項2","選項3","選項4"],
+      "correct": [2],
+      "knowledge": "知識點說明...",
+      "trap": "陷阱與易錯原因說明..."
+    }
+  ]
+}
+```
+- `stage` 需為 `CIA / Risk / IAM / Control / Defense / Monitoring / Response` 其中之一（對應知識鏈節點）
+- `type` 為 `single`（單選）或 `multi`（複選）
+- `correct` 是選項的索引陣列（從 0 開始），單選只放一個數字
+
+之後若要新增題目，把新的官方試題整理成這個格式貼給我，我可以直接幫你產出更新後的 `questions.json`。
+
+## 之後想更新題庫怎麼辦？（舊版說明，已由上方 questions.json 機制取代）
 
 直接編輯 `index.html` 裡的 `QUESTION_POOL` 陣列（搜尋 `const QUESTION_POOL`），
 新增或修改題目物件後，重新部署（Netlify Drop 只要重新拖曳一次資料夾即可覆蓋更新）。

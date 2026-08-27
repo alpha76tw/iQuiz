@@ -1,8 +1,9 @@
-const CACHE_NAME = "isc-quiz-cache-v1";
+const CACHE_NAME = "isc-quiz-cache-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./questions.json",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",

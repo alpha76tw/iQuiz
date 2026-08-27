@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "updated": "2026-08-27",
+  "questions": [
+    {
+      "stage": "Risk",
+      "source": "111年 資訊安全防護實務・單選",
+      "type": "single",
+      "q": "關於常見之駭客釣魚方式，下列敘述何者正確？",
+      "options": [
+        "鯨釣（Whaling）：針對特定人員、公司、組織的發送，目標為釣取特定人員機敏資料或於其電腦植入木馬",
+        "魚叉式釣魚（Spear Phishing）：瞄準大型公司、重要人物發送特定釣魚郵件的攻擊",
+        "複製型釣魚（Clone Phishing）：攻擊者密切監視受害者收件匣，取得其近期真實郵件（最好有連結或附件）後進行複製偽造，再重新寄出",
+        "語音釣魚（Voice Phishing）：假冒受害者信任的個人或單位，利用語音通話與話術取得機敏資訊，只限定在電話詐騙，不會使用在電子郵件中"
+      ],
+      "correct": [
+        2
+      ],
+      "knowledge": "複製型釣魚的核心手法，是複製受害者曾經收過的合法郵件，只把其中的連結或附件替換成惡意版本後重新寄出，因為外觀與先前信件一致，容易讓人卸下戒心。",
+      "trap": "鯨釣其實鎖定的是高階主管等「大魚」，並非任意特定人員；魚叉式釣魚也常針對一般員工而非僅限大型公司或重要人物；語音釣魚也常搭配郵件或簡訊安排回電，並不會被限定只能透過電話發生。題目刻意把定義寫得過窄或過寬來誘答。"
+    },
+    {
+      "stage": "Control",
+      "source": "112年第1次 資訊安全防護實務・複選",
+      "type": "multi",
+      "q": "導入零信任架構時，可能面臨的威脅挑戰有下列哪些？",
+      "options": [
+        "網路的可視性",
+        "帳密被盜／內部威脅",
+        "遭遇DoS阻斷服務或網路中斷",
+        "可建立動態存取政策的控管"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "knowledge": "零信任要求「永不信任、持續驗證」，這需要完整的流量可視性，在混合雲或多雲環境中本身就不易做到；一旦帳密被竊或核心驗證系統遭DoS攻擊，也會直接衝擊零信任機制的運作。",
+      "trap": "「可建立動態存取政策的控管」其實是零信任架構帶來的優勢，而不是導入時面臨的威脅，題目刻意把「優點」包裝成「挑戰」選項來誘答。"
+    },
+    {
+      "stage": "Defense",
+      "source": "113年第2次 資訊安全防護實務・題組單選",
+      "type": "single",
+      "q": "工程師評估採用「弱點評估」工具來評估公司內部潛在的弱點項目，下列有關「弱點評估」之敘述，何者「有誤」？",
+      "options": [
+        "可使用Nessus Professional工具來進行系統弱點評估",
+        "可使用Acunetix工具來進行網站弱點評估",
+        "可使用Fortify SCA動態原始碼檢測分析工具來進行軟體系統之原始碼弱點評估",
+        "可使用Nmap工具來進行網路設備弱點評估"
+      ],
+      "correct": [
+        2
+      ],
+      "knowledge": "Fortify SCA屬於靜態應用安全測試（SAST）工具，是在不執行程式的情況下分析原始碼找出潛在弱點；動態應用安全測試（DAST）才是在程式實際執行時進行測試。",
+      "trap": "題目把Fortify SCA誤植為「動態」原始碼檢測分析工具，測試考生是否清楚SAST（靜態分析）與DAST（動態分析）兩種弱點檢測方式的差異。"
+    },
+    {
+      "stage": "Monitoring",
+      "source": "113年第2次 資訊安全防護實務・題組複選",
+      "type": "multi",
+      "q": "關於通用弱點評分系統（CVSS）的敘述，下列何項錯誤？",
+      "options": [
+        "CVSS是一個開放的框架，主要用於傳達軟體弱點的特徵以及該弱點的風險程度",
+        "CVSS提供了一種獲取弱點主要特徵並產生反映其嚴重性的數位分數的方法",
+        "CVSS可以將數位分數轉換為定性表示形式（例如低、中、高以及嚴重），協助組織評估弱點管理流程並確定處理弱點的優先順序",
+        "CVSS由基本度量組（Base）、時間度量組（Temporal）以及環境度量組（Environmental）等三個部分所組成"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "knowledge": "CVSS衡量的其實是弱點本身的「嚴重性」（Severity），而非需要綜合資產價值與威脅可能性的「風險」（Risk）；此外CVSS v4.0已把度量組擴充為Base、Threat、Environmental、Supplemental四組，不再只有三組。",
+      "trap": "第一個選項把「嚴重性」偷換成「風險程度」，第四個選項則沿用CVSS v3系列的三組結構描述，忽略v4.0已改版為四組，兩者都是容易被忽略的版本／定義細節。"
+    },
+    {
+      "stage": "Monitoring",
+      "source": "113年第1次 資訊安全防護實務・單選",
+      "type": "single",
+      "q": "關於MITRE ATT&CK中的憑證存取（Credential Access）戰術（Tactic），下列何項錯誤？",
+      "options": [
+        "中間人攻擊（Adversary-in-the-Middle）屬於此類戰術",
+        "暴力破解攻擊（Brute Force）屬於此類戰術",
+        "密碼政策探索（Password Policy Discovery）屬於此類戰術",
+        "變造網站憑證（Forge Web Credentials）屬於此類戰術"
+      ],
+      "correct": [
+        2
+      ],
+      "knowledge": "憑證存取戰術涵蓋直接竊取或偽造憑證的手法，例如中間人攻擊、暴力破解、偽造網站憑證；而密碼政策探索的目的是蒐集系統的密碼規則等資訊，屬於「探索（Discovery）」戰術。",
+      "trap": "「密碼政策探索」名稱中有「密碼」兩字，容易被直覺歸類到憑證存取，但MITRE ATT&CK實際上把它劃分在偵察系統設定的探索類技術中。"
+    },
+    {
+      "stage": "Monitoring",
+      "source": "112年第2次 資訊安全防護實務・單選",
+      "type": "single",
+      "q": "關於MITRE ATT&CK中的橫向移動（Lateral Movement）戰術（Tactic），下列何項錯誤？",
+      "options": [
+        "遠端服務破解（Exploitation of Remote Services）屬於此類戰術",
+        "內部魚叉釣魚（Internal Spearphishing）屬於此類戰術",
+        "橫移工具傳輸（Lateral Tool Transfer）屬於此類戰術",
+        "本地資料取得（Data from Local System）屬於此類戰術"
+      ],
+      "correct": [
+        3
+      ],
+      "knowledge": "橫向移動戰術涵蓋攻擊者在已入侵的網路內部擴散控制範圍的手法，例如利用遠端服務、內部釣魚、傳輸攻擊工具等；本地資料取得則屬於攻擊者取得存取權後蒐集本機資料的「收集（Collection）」戰術。",
+      "trap": "「本地資料取得」的名稱容易讓人聯想到在多台主機之間移動蒐集資料，但MITRE ATT&CK將其歸類在收集階段，而非橫向移動階段。"
+    },
+    {
+      "stage": "Defense",
+      "source": "112年第1次 資訊安全防護實務・複選",
+      "type": "multi",
+      "q": "下列哪些是目前2021版OWASP Top 10中所包含的常見風險類別？",
+      "options": [
+        "權限控制失效（Broken Access Control）",
+        "跨站請求偽造（Cross-Site Request Forgery）",
+        "注入式攻擊（Injection）",
+        "加密機制失效（Cryptographic Failures）"
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "knowledge": "2021版OWASP Top 10已將CSRF併入「權限控制失效」等更廣泛的類別，不再單獨列為一項；權限控制失效、注入式攻擊、加密機制失效則仍是各自獨立的項目。",
+      "trap": "CSRF在較舊版本的OWASP榜單中曾是獨立項目，容易讓熟悉舊版資訊的考生誤選，但2021版已將其歸併，加上CSRF Token等防禦機制日益成熟，其獨立風險已相對降低。"
+    },
+    {
+      "stage": "Control",
+      "source": "113年第1次 資訊安全防護實務・複選",
+      "type": "multi",
+      "q": "根據NIST Cybersecurity Framework中的Protect功能，下列哪些項目是組織實施此功能時應考慮的關鍵要素？",
+      "options": [
+        "實施身分管理及存取控制",
+        "執行資料加密和保護",
+        "建立災難復原程序",
+        "定期執行弱點掃描"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "knowledge": "NIST CSF的Protect（保護）功能聚焦於身分與存取控制、資料安全等「事前防護」措施；災難復原程序屬於Recover（復原）功能，定期弱點掃描則屬於Detect（偵測）功能。",
+      "trap": "災難復原與弱點掃描都是資安管理中常見且重要的活動，容易被籠統歸類為「保護」，但在NIST CSF識別、保護、偵測、應變、復原五大功能架構下，各自有明確的歸屬功能。"
+    },
+    {
+      "stage": "Response",
+      "source": "112年第2次 資訊安全防護實務・題組複選",
+      "type": "multi",
+      "q": "資安小組在設定災難恢復目標時，關於RTO（Recovery Time Objective）的定義，下列哪些正確？",
+      "options": [
+        "RTO決定了備份政策",
+        "RTO決定了復原政策",
+        "業務流程中斷到恢復到可接受的服務水平所需要的最大時間",
+        "資料備份從啟動到備份完成所需要的最短時間"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "knowledge": "RTO是災難恢復與業務持續性計畫中的關鍵指標，會直接影響企業選擇的備份與復原技術架構（例如熱備援或冷備援），因此同時牽動備份政策與復原政策的制定。",
+      "trap": "「業務流程中斷到恢復可接受服務水平的最大時間」其實較接近MTD（最大可容忍中斷時間）的定義；「備份啟動到完成所需最短時間」則較接近RPO（復原點目標）的概念，題目把相近但不同的災難復原指標互相替換來誘答。"
+    },
+    {
+      "stage": "Response",
+      "source": "112年第2次 資訊安全防護實務・單選",
+      "type": "single",
+      "q": "依照我國「資通安全事件通報及應變辦法」的規定，當公務機關發現關鍵基礎設施核心業務資訊或核心資通系統遭「輕微竄改」之情事，於知悉後應在多少時間之內完成損害控制或復原作業，並依規定辦理通知事宜？",
+      "options": [
+        "12小時",
+        "24小時",
+        "36小時",
+        "72小時"
+      ],
+      "correct": [
+        2
+      ],
+      "knowledge": "我國資通安全事件通報及應變辦法針對不同等級與情境的資安事件訂有不同的損害控制／復原時限，「關鍵基礎設施核心業務或系統遭輕微竄改」這個情境對應的時限是36小時。",
+      "trap": "考生常把此情境與其他等級事件所對應的12、24、72小時等時限混淆，須對照法規中不同情境與時限的完整表格才能準確作答。"
+    },
+    {
+      "stage": "Response",
+      "source": "114年第1次 資訊安全防護實務・單選",
+      "type": "single",
+      "q": "在勒索軟體與資料外洩攻擊之威脅獵捕（Threat Hunting）實務上，下列何種Windows指令「非」勒索軟體常用於竄改系統檔案／備份之目的？",
+      "options": [
+        "fsutil.exe",
+        "ntfsbackup.exe",
+        "vssadmin.exe",
+        "wbadmin.exe"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "vssadmin.exe（磁碟區陰影複製服務管理工具）與wbadmin.exe（Windows Server Backup命令列工具）都是勒索軟體常濫用來刪除還原點與系統備份的原生工具，fsutil.exe也可能被用於檔案系統層級的操作。",
+      "trap": "ntfsbackup.exe在現代Windows作業系統中根本不存在（早期Windows NT時代的指令其實是ntbackup.exe），是題目刻意置入的「不存在指令」誘答選項。"
+    },
+    {
+      "stage": "Defense",
+      "source": "112年第1次 資訊安全防護實務・複選",
+      "type": "multi",
+      "q": "成功滲透某網站後，決定使用Windows作業系統中的相關工具程式來進行Command & Control。下列哪些Windows作業系統「原生」指令可以使用在遠端下載？",
+      "options": [
+        "Bitsadmin.exe",
+        "Certutil.exe",
+        "HH.exe",
+        "Update.exe"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "knowledge": "bitsadmin.exe（BITS背景智慧型傳輸服務管理工具）、certutil.exe（憑證管理工具，也常被用於下載與解碼檔案）、hh.exe（HTML Help檢視工具，可觸發遠端內容載入）都是攻擊者常濫用「就地取材」（Living off the Land）手法進行遠端下載的原生工具。",
+      "trap": "update.exe並非Windows內建的標準遠端下載工具，容易因為名稱「聽起來像系統更新工具」而被誤選。"
+    },
+    {
+      "stage": "Defense",
+      "source": "112年第2次 資訊安全防護實務・複選",
+      "type": "multi",
+      "q": "下列哪些攻擊手法可以透過遠端攻擊網路伺服器？",
+      "options": [
+        "Ping Flooding",
+        "DDoS",
+        "簡單配對攻擊（Secure Simple Pairing Attacks）",
+        "Wi-Fi MITM"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "knowledge": "Ping Flooding與DDoS都可以直接透過網際網路遠端發動，用來癱瘓目標網路伺服器。",
+      "trap": "簡單配對攻擊針對的是藍牙設備之間的配對過程，Wi-Fi MITM則需要攻擊者在目標無線網路涵蓋範圍內架設偽造AP，兩者都屬於「近端（近距離）」而非「遠端網際網路」攻擊手法，容易與遠端攻擊混淆。"
+    },
+    {
+      "stage": "Defense",
+      "source": "112年第1次 資訊安全防護實務・題組單選",
+      "type": "single",
+      "q": "（OSSTMM開源安全測試方法手冊情境）關於常見的安全測試類型，下列敘述何項錯誤？",
+      "options": [
+        "盲測（Blind Test）通常也稱為藍隊演練（Blue Team Exercise）",
+        "雙盲測試（Double Blind Test）通常也稱為滲透測試（Penetration Test）",
+        "灰箱測試（Gray Box Test）常被稱為弱點測試（Vulnerability Test）",
+        "反向測試（Reversal Test）通常也稱為紅隊演練（Red Team Exercise）"
+      ],
+      "correct": [
+        0
+      ],
+      "knowledge": "OSSTMM依「測試者對受測方的了解程度」與「受測方是否知情」區分測試類型：雙盲測試（測試者與受測方都不知情）對應滲透測試；反向測試（測試者充分了解、受測方不知情）對應紅隊演練。",
+      "trap": "盲測指測試者不了解受測方細節、但受測方知情，這其實對應道德駭客／角色扮演式測試，而不是「藍隊演練」，選項刻意張冠李戴來誘答。"
+    },
+    {
+      "stage": "Defense",
+      "source": "112年第1次 資訊安全防護實務・題組單選",
+      "type": "single",
+      "q": "（OSSTMM開源安全測試方法手冊情境）關於安全測試中「錯誤類型（Error Type）」之描述，下列何項錯誤？",
+      "options": [
+        "假陽性（False Positive）：測試結果被判斷為真實，但實際證明其為虛假",
+        "假陰性（False Negative）：測試結果被判斷為虛假，但實際證明其為真實",
+        "抽樣誤差（Sampling Error）：測試結果不具代表性，因為範圍被改變",
+        "人為錯誤（Human Error）：測試結果因受測者的行為舉止而受到改變"
+      ],
+      "correct": [
+        3
+      ],
+      "knowledge": "人為錯誤指的是測試者本身在測試過程中因失誤、判斷錯誤或操作不當所導致的錯誤，例如資料收集、分析或解釋上的疏失。",
+      "trap": "選項把人為錯誤的來源歸咎於「受測者的行為舉止」，但正確定義應是測試者自身的失誤，而非被測試對象造成的影響，兩者主體被刻意對調。"
+    },
+    {
+      "stage": "Monitoring",
+      "source": "111年 資訊安全防護實務・單選",
+      "type": "single",
+      "q": "請問下列何項惡意程式具有SSH劫持的能力？",
+      "options": [
+        "Ebury",
+        "Azorult",
+        "MacSpy",
+        "Xtunnel"
+      ],
+      "correct": [
+        0
+      ],
+      "knowledge": "Ebury是一種鎖定Linux伺服器的後門程式，會感染OpenSSH並記錄SSH登入憑據，藉此劫持SSH連線並建立長期後門存取。",
+      "trap": "Xtunnel常被誤認為同樣具SSH劫持能力，但它的主要功能是透過SSH建立隧道以繞過防火牆進行遠端連線（Tunneling），並非直接劫持SSH會話或憑證；Azorult與MacSpy則分別是Windows竊密木馬與macOS間諜工具，都不具SSH劫持功能。"
+    },
+    {
+      "stage": "Response",
+      "source": "113年第1次 資訊安全防護實務・題組單選",
+      "type": "single",
+      "q": "（情境）開發團隊在環境中採用WSL2，駭客在WSL環境中部署了一個專門編寫的惡意script，該script旨在利用Windows與WSL之間的互操作性漏洞。請問其目的，最有可能是下列何項？",
+      "options": [
+        "在Windows創立一個隱藏的管理員帳戶，以便未來存取",
+        "為了直接加密Windows系統檔案，進行勒索軟體攻擊",
+        "通過WSL環境檢索並傳送Windows系統日誌，以分析可能的弱點",
+        "利用WSL執行環境的特性，隱藏網路流量，以掩蓋資料外洩行為"
+      ],
+      "correct": [
+        3
+      ],
+      "knowledge": "攻擊者若特意利用WSL與Windows之間的互操作性漏洞，最主要的目的通常是「隱蔽性」——能在不易被傳統Windows防護機制偵測的情況下執行惡意活動，例如透過Linux網路堆疊掩護資料外洩流量。",
+      "trap": "選項(A)(B)(C)描述的攻擊行為（建立後門帳戶、勒索加密、蒐集日誌）其實透過Windows原生工具就能完成，不需要特別借助WSL；只有「隱藏網路流量」真正對應WSL此一特殊機制帶來的「規避偵測」價值。"
+    }
+  ]
+}
