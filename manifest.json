@@ -1,7 +1,7 @@
 {
   "name": "資安知識鏈快篩｜iPAS 資安中級單次測驗",
   "short_name": "資安快篩",
-  "description": "iPAS 資訊安全工程師中級歷屆公告試題，以及 ISC2 CC 官方考試大綱自製練習題，雙題庫單次測驗，沿知識節點快篩弱點主題。",
+  "description": "iPAS 資訊安全工程師中級、iPAS AI應用規劃師初級歷屆公告試題，以及 ISC2 CC 官方考試大綱自製練習題，三題庫單次測驗，沿知識節點快篩弱點主題。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

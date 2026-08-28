@@ -344,6 +344,7 @@
   <div class="track-switch" id="trackSwitch">
     <button class="track-btn" data-track="ipas">iPAS 資安中級</button>
     <button class="track-btn" data-track="isc2cc">ISC2 CC 入門</button>
+    <button class="track-btn" data-track="aiap">AI應用規劃師初級</button>
   </div>
 
   <div class="install-banner" id="installBanner">
@@ -429,6 +430,18 @@ const TRACKS = {
     file: "./questions-isc2-cc.json",
     stages: ["D1","D2","D3","D4","D5"],
     stageLabels: { D1:"安全原則", D2:"BC/DR/IR", D3:"存取控制", D4:"網路安全", D5:"資安維運" }
+  },
+  aiap: {
+    key: "aiap",
+    label: "AI應用規劃師初級",
+    eyebrow: "iPAS AI應用規劃師・初級・官方歷屆試題版",
+    title: "AI規劃師知識鏈快篩",
+    sub: "題庫為 iPAS AI應用規劃師（初級）114年第四梯次官方公告試題全題庫（第一科：人工智慧基礎概論50題／第二科：生成式AI應用與規劃50題，共100題），題數與官方公告一致。每次測驗隨機抽出18題並打亂順序。",
+    footer: "題目與正解取自 iPAS AI應用規劃師（初級）114年第四梯次官方公告試題全題庫（共100題），知識點與陷阱說明為整理後之自撰解析<br>正式應考請以 iPAS／ipd.nat.gov.tw 公告之最新評鑑範圍與試題為準",
+    file: "./questions-aiap.json",
+    roundSize: 18,
+    stages: ["AI治理","資料處理","機器學習","深度學習","生成式AI","Agent與工具","導入風險"],
+    stageLabels: {}
   }
 };
 
@@ -453,7 +466,8 @@ function shuffle(arr){
 }
 
 function drawQuestions(){
-  return shuffle(QUESTION_POOL).slice(0, Math.min(ROUND_SIZE, QUESTION_POOL.length));
+  const n = currentTrack.roundSize || ROUND_SIZE;
+  return shuffle(QUESTION_POOL).slice(0, Math.min(n, QUESTION_POOL.length));
 }
 
 let QUESTIONS = [];
