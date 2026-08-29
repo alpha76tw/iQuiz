@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "updated": "2026-08-29",
+  "disclaimer": "本題庫依 Cisco 官方公開之 CCNA 200-301（v1.1）考試大綱六大領域（Network Fundamentals／Network Access／IP Connectivity／IP Services／Security Fundamentals／Automation and Programmability）自行撰寫的原創練習題，並非真實考題。Cisco 認證考試內容受保密協議保護，官方不會、也不允許對外公開真實試題；網路上流傳的「CCNA題庫／考古題」多為違規外流或已停用舊版考試（如200-120）的內容，本專案不採用此類來源。正式應考請以 Cisco Learning Network 官方公告之最新考試大綱與官方教材為準。",
+  "questions": [
+    {
+      "stage": "Network Fundamentals",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "在OSI七層模型中，路由器（Router）主要根據哪一層的資訊來決定封包的轉發路徑？",
+      "options": [
+        "實體層（Physical Layer）",
+        "資料連結層（Data Link Layer）",
+        "網路層（Network Layer）",
+        "傳輸層（Transport Layer）"
+      ],
+      "correct": [
+        2
+      ],
+      "knowledge": "路由器根據網路層（Layer 3）的IP位址資訊來查詢路由表，決定封包該轉發到哪個介面或下一站。",
+      "trap": "資料連結層（如MAC位址、交換器查表）是交換器（Switch）運作的層級，容易與路由器的網路層轉發混淆；實體層與傳輸層則分別處理位元傳輸與端對端連線，都不是路由決策所在層級。"
+    },
+    {
+      "stage": "Network Fundamentals",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "某公司使用192.168.1.0/24網段，若切割成子網路遮罩/26，總共可以劃分出幾個子網路，每個子網路可用主機數為多少？",
+      "options": [
+        "2個子網路，每個126台主機",
+        "4個子網路，每個62台主機",
+        "4個子網路，每個64台主機",
+        "8個子網路，每個30台主機"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "/26借用了原本/24再多2個位元做子網路（2^2=4個子網路），每個子網路剩下6個主機位元（2^6-2=62台可用主機，扣除網路位址與廣播位址）。",
+      "trap": "選項(C)忘記扣除網路位址與廣播位址，(A)(D)則是子網路數量與主機數量的計算搞混，是subnetting最常見的兩種計算錯誤。"
+    },
+    {
+      "stage": "Network Fundamentals",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "關於IPv6位址類型，下列敘述何者正確？",
+      "options": [
+        "Link-Local位址可以在網際網路上被路由",
+        "Unique Local位址（ULA）類似IPv4的私有位址，僅用於內部網路",
+        "Global Unicast位址不具備全球唯一性",
+        "Multicast位址用於一對一的單一裝置通訊"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "IPv6的Unique Local Address（ULA，fc00::/7）功能類似IPv4私有位址（如192.168.x.x），僅在內部網路中使用，不會被路由到公開網際網路上。",
+      "trap": "Link-Local位址（fe80::/10）僅用於同一鏈路內的通訊，無法被路由到網際網路（A錯）；Global Unicast位址本身就是設計來全球唯一可路由的（C錯）；Multicast是一對多通訊，並非一對一（D錯，一對一是Unicast）。"
+    },
+    {
+      "stage": "Network Access",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "在802.1Q VLAN Trunking協定中，當一個Frame通過trunk連結時，Switch會在Frame中加入下列何種資訊？",
+      "options": [
+        "來源MAC位址",
+        "VLAN ID標籤（Tag）",
+        "目的IP位址",
+        "子網路遮罩"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "802.1Q會在乙太網路Frame中插入4個位元組的VLAN Tag（包含VLAN ID），讓trunk連結另一端的交換器能辨識這個Frame屬於哪個VLAN。",
+      "trap": "MAC位址與IP位址本來就存在於Frame/Packet的標頭中，並非802.1Q額外加入的資訊；子網路遮罩則是IP位址規劃的概念，與Frame本身的VLAN標籤機制無關。"
+    },
+    {
+      "stage": "Network Access",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "在Spanning Tree Protocol（STP）中，決定Root Bridge的主要依據為何？",
+      "options": [
+        "最高的Bridge ID（Bridge Priority + MAC位址）",
+        "最低的Bridge ID（Bridge Priority + MAC位址）",
+        "最多連接埠數量的交換器",
+        "第一台開機啟動的交換器"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "STP會比較所有交換器的Bridge ID（由Bridge Priority與MAC位址組成），數值最低的交換器會被選為Root Bridge，成為整個生成樹拓撲的參考中心。",
+      "trap": "「最高Bridge ID」正好與實際規則相反；「連接埠數量」與「開機順序」都不是STP選舉Root Bridge的依據，是常見的直覺誤解。"
+    },
+    {
+      "stage": "Network Access",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "企業將兩台交換器之間的4條實體連線設定為EtherChannel，其主要目的為何？",
+      "options": [
+        "降低交換器的耗電量",
+        "將多條實體連線邏輯上合併為一條，提升頻寬並提供備援",
+        "自動偵測並隔離網路迴圈",
+        "加密兩台交換器之間傳輸的資料"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "EtherChannel（鏈路聚合）將多條實體連線捆綁成一條邏輯連線，藉此提升總頻寬，同時當其中一條實體連線故障時，其餘連線仍可維持連通，提供備援能力。",
+      "trap": "降低耗電、隔離迴圈（這其實是STP的功能）、加密傳輸都不是EtherChannel的設計目的，容易與其他網路技術的功能混淆。"
+    },
+    {
+      "stage": "IP Connectivity",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "路由器上同時存在一條靜態路由與一條透過OSPF學習到的路由，且兩者都指向同一個目的網段，路由器預設會採用哪一條路由？",
+      "options": [
+        "OSPF路由，因為OSPF的Administrative Distance（110）低於靜態路由",
+        "靜態路由，因為靜態路由的Administrative Distance（1）低於OSPF（110）",
+        "兩條路由會同時被安裝進路由表並進行負載平衡",
+        "系統會隨機選擇其中一條路由"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "Administrative Distance（AD）數值越低代表該路由來源越被信任，靜態路由預設AD為1，遠低於OSPF的110，因此在兩者同時存在時，路由器會優先採用靜態路由。",
+      "trap": "選項(A)把AD高低的信任邏輯講反了；(C)只有在AD與Metric都相同的情況下才會考慮負載平衡，不同來源的路由不會自動並存；(D)路由器的路由選擇是依據明確規則而非隨機。"
+    },
+    {
+      "stage": "IP Connectivity",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "在OSPF的多重存取網路（Multi-access Network，例如乙太網路）中，DR（Designated Router）與BDR（Backup Designated Router）的選舉主要依據為何？",
+      "options": [
+        "介面IP位址由小到大排序",
+        "OSPF Priority值最高者當選DR，其次為BDR；若Priority相同則比較Router ID",
+        "第一台送出Hello封包的路由器自動成為DR",
+        "所有路由器輪流擔任DR，每隔固定時間更換"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "OSPF在多重存取網路上會依照介面設定的OSPF Priority值選出DR與BDR，Priority值最高者優先當選；若Priority相同，則比較Router ID（數值較大者優先）。",
+      "trap": "選項(A)是干擾用的錯誤依據；(C)「第一台送出Hello」的說法容易讓人誤以為DR選舉是先到先贏，但實際上是依Priority與Router ID規則決定；(D)OSPF的DR/BDR並非輪替制，一旦選定會持續擔任直到重新觸發選舉。"
+    },
+    {
+      "stage": "IP Connectivity",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "企業內網部署HSRP（Hot Standby Router Protocol）在兩台路由器之間，其主要目的為何？",
+      "options": [
+        "加密兩台路由器之間傳輸的資料",
+        "提供虛擬閘道IP位址的備援機制，當Active路由器故障時由Standby路由器接手，維持終端主機預設閘道的連通性",
+        "壓縮封包以節省頻寬",
+        "自動分配IP位址給內網主機"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "HSRP屬於第一躍點備援協定（First-Hop Redundancy Protocol），讓兩台（或多台）路由器共用一個虛擬IP作為終端主機的預設閘道，當Active路由器故障時，Standby路由器能快速接手，讓終端主機不需變更設定就能維持對外連通。",
+      "trap": "加密、壓縮、IP位址自動分配分別是VPN、資料壓縮技術、DHCP的功能，都與HSRP「閘道備援」的核心目的不同，是常見的功能混淆誘答。"
+    },
+    {
+      "stage": "IP Services",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "DHCP用戶端向DHCP伺服器取得IP位址的標準流程（DORA），下列順序何者正確？",
+      "options": [
+        "Discover → Offer → Request → Acknowledge",
+        "Offer → Discover → Acknowledge → Request",
+        "Request → Discover → Offer → Acknowledge",
+        "Discover → Request → Offer → Acknowledge"
+      ],
+      "correct": [
+        0
+      ],
+      "knowledge": "DHCP標準流程為DORA：用戶端廣播Discover尋找DHCP伺服器，伺服器回應Offer提供可用IP，用戶端送出Request確認要使用該IP，伺服器最後回覆Acknowledge完成配發。",
+      "trap": "其餘選項把DORA四個步驟的順序打亂，測試考生是否記得「先探詢、再提供、然後請求確認、最後才是伺服器最終確認」這個固定順序。"
+    },
+    {
+      "stage": "IP Services",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "企業內部使用私有IP位址（如192.168.x.x），透過NAT Overload（PAT，Port Address Translation）連上網際網路，其運作原理為何？",
+      "options": [
+        "每個內部裝置都會被分配到一個獨立的公有IP位址",
+        "多個內部私有IP位址共用同一個公有IP位址，透過不同的連接埠號碼區分不同的連線",
+        "將所有內部裝置的MAC位址轉換成公有IP位址",
+        "NAT Overload只能用於IPv6環境"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "NAT Overload（PAT）讓多個內部私有IP位址共用一個（或少數幾個）公有IP位址，並利用不同的來源連接埠號碼來區分、對應各自的連線，這也是多數家用與企業路由器對外連線的標準做法。",
+      "trap": "選項(A)描述的其實是傳統一對一NAT（Static NAT）而非Overload；(C)把NAT誤解成MAC位址轉換（那其實不是NAT的功能）；(D)NAT／PAT主要用於IPv4位址不足的情境，並非限定IPv6環境。"
+    },
+    {
+      "stage": "IP Services",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "網路管理員在多台路由器與交換器上設定NTP（Network Time Protocol）伺服器，其主要目的為何？",
+      "options": [
+        "讓所有網路設備的系統時間同步一致，便於日誌（Log）比對與故障排除",
+        "加速路由表的收斂速度",
+        "自動備份設備的組態設定",
+        "提供設備之間的加密金鑰交換機制"
+      ],
+      "correct": [
+        0
+      ],
+      "knowledge": "NTP的核心功能是讓網路中所有設備的系統時間保持同步，這對於跨設備比對日誌時間戳記、進行故障排除與資安事件調查非常關鍵。",
+      "trap": "加速路由收斂、自動備份組態、加密金鑰交換分別是路由協定機制、組態管理工具、VPN/安全協定的功能，都與NTP「時間同步」的核心目的無關。"
+    },
+    {
+      "stage": "Security Fundamentals",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "AAA（Authentication, Authorization, Accounting）框架中，「Authorization（授權）」這個環節主要負責什麼？",
+      "options": [
+        "驗證使用者所宣稱的身分是否真實（例如帳號密碼是否正確）",
+        "決定已通過身分驗證的使用者，可以存取哪些資源或執行哪些操作",
+        "記錄使用者在系統中的活動，以供事後稽核",
+        "加密使用者傳輸的資料內容"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "Authorization（授權）發生在Authentication（驗證身分）之後，負責決定已確認身分的使用者具體可以存取哪些資源、執行哪些權限範圍內的操作。",
+      "trap": "選項(A)描述的是Authentication（驗證）而非Authorization（授權），(C)描述的是Accounting（計費／稽核紀錄），(D)加密則不屬於AAA框架的範疇，三者都是AAA中容易混淆的相鄰概念。"
+    },
+    {
+      "stage": "Security Fundamentals",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "企業總部與分公司之間需要建立永久性的加密連線，讓兩地內部網路可以直接互通，下列哪一種VPN類型最適合？",
+      "options": [
+        "遠端存取VPN（Remote-Access VPN）",
+        "站點對站點VPN（Site-to-Site VPN）",
+        "SSL VPN入口網站（SSL VPN Portal）",
+        "無需VPN，使用一般公開網際網路連線即可"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "站點對站點VPN專門用於連接兩個固定地點（如總部與分公司）的內部網路，建立永久性的加密通道，讓兩端網路可以像在同一個內網一樣直接互通。",
+      "trap": "遠端存取VPN與SSL VPN入口網站主要設計給「個別使用者」從外部連回公司網路使用，並非用於「兩個網路彼此互通」的站點對站點情境；不使用VPN則無法確保傳輸過程的加密與安全性。"
+    },
+    {
+      "stage": "Security Fundamentals",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "交換器連接埠設定Port Security，並將違規模式（Violation Mode）設為Restrict，當偵測到不符規則的MAC位址連接時，交換器會如何處理？",
+      "options": [
+        "直接關閉（Shutdown）該連接埠，需要人工介入才能重新啟用",
+        "捨棄違規流量，同時發送SNMP Trap或日誌告警，但連接埠保持啟用狀態",
+        "允許違規流量通過，僅記錄事件不做攔截",
+        "自動將違規裝置的MAC位址加入允許清單"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "Restrict模式會捨棄不符規則的流量並產生告警通知（如日誌或SNMP Trap），但連接埠本身不會被關閉，仍可繼續處理合法流量。",
+      "trap": "選項(A)描述的其實是Shutdown違規模式的行為；(C)描述的是Protect模式（只捨棄不告警）的部分行為但漏了攔截這件事本身；(D)自動放行違規裝置完全違背Port Security的設計目的，都與Restrict模式的實際行為不符。"
+    },
+    {
+      "stage": "Automation and Programmability",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "在軟體定義網路（SDN, Software-Defined Networking）架構中，控制平面（Control Plane）與資料平面（Data Plane）分離的主要目的為何？",
+      "options": [
+        "讓網路設備完全不需要任何硬體轉發能力",
+        "將網路的決策邏輯集中到控制器（Controller），使網路管理更具彈性、可透過軟體集中設定與調整",
+        "取消所有網路設備之間的實體連線",
+        "強制所有網路流量都必須經過雲端伺服器轉發"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "SDN把原本分散在每台設備上的決策邏輯（控制平面）集中到SDN控制器，設備本身則專注於依控制器指示轉發封包（資料平面），這樣的分離讓網路組態可以透過軟體集中管理，大幅提升彈性與可程式化能力。",
+      "trap": "選項(A)(C)(D)都誇大或誤解了SDN的實際運作方式——資料平面轉發功能依然存在於實體設備上，實體連線也依然必要，流量也不一定要繞經雲端，都偏離了「控制與轉發邏輯分離」的核心概念。"
+    },
+    {
+      "stage": "Automation and Programmability",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "網路工程師使用REST API與網路控制器互動時，下列關於REST API特性的敘述何者正確？",
+      "options": [
+        "REST API必須維持連線狀態（Stateful），伺服器需記住用戶端先前的請求內容",
+        "REST API通常使用HTTP方法（如GET、POST、PUT、DELETE）來對應不同的操作",
+        "REST API僅能傳輸純文字格式，不支援JSON等結構化資料格式",
+        "REST API只能用於管理雲端伺服器，無法用於管理網路設備"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "REST（Representational State Transfer）架構風格常搭配標準HTTP方法（GET讀取、POST新增、PUT更新、DELETE刪除）來對應不同的資源操作，是網路自動化中控制器常見的介接方式。",
+      "trap": "REST的設計原則其實是無狀態（Stateless）而非需要維持連線狀態（A錯）；REST API普遍支援JSON等結構化格式，並非僅限純文字（C錯）；許多現代網路控制器（如DNA Center）本身就提供REST API管理網路設備，並非只能用於雲端伺服器（D錯）。"
+    },
+    {
+      "stage": "Automation and Programmability",
+      "source": "依 Cisco CCNA 200-301（v1.1）官方考試大綱・自製練習題",
+      "type": "single",
+      "q": "關於組態管理工具（如Ansible）在網路自動化中的應用，下列敘述何者正確？",
+      "options": [
+        "Ansible採用主從代理（Agent-based）架構，每台受管理設備都必須安裝專屬代理程式",
+        "Ansible採用無代理（Agentless）架構，通常透過SSH連線到目標設備執行組態變更，不需在設備上安裝額外軟體",
+        "Ansible只能用於管理Linux伺服器，無法用於管理網路設備",
+        "使用Ansible進行組態管理時，每次變更都必須手動登入每台設備逐一操作"
+      ],
+      "correct": [
+        1
+      ],
+      "knowledge": "Ansible的設計特色是無代理（Agentless）架構，通常透過SSH（或API）連線到目標設備執行既定的組態變更腳本（Playbook），不需要在每台受管設備上額外安裝代理程式。",
+      "trap": "選項(A)把Ansible誤植為需要安裝代理程式的架構（那其實比較接近某些主從式工具的設計）；(C)Ansible也常被用於管理Cisco等廠牌的網路設備；(D)Ansible的核心價值正是能批次自動化執行變更，而非仍要手動逐台操作，三者都違背了Ansible自動化、無代理的設計精神。"
+    }
+  ]
+}

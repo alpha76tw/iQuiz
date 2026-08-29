@@ -343,8 +343,10 @@
 
   <div class="track-switch" id="trackSwitch">
     <button class="track-btn" data-track="ipas">iPAS 資安中級</button>
+    <button class="track-btn" data-track="ipasjr">iPAS 資安初級</button>
     <button class="track-btn" data-track="isc2cc">ISC2 CC 入門</button>
     <button class="track-btn" data-track="aiap">AI應用規劃師初級</button>
+    <button class="track-btn" data-track="ccna">CCNA 200-301</button>
   </div>
 
   <div class="install-banner" id="installBanner">
@@ -412,11 +414,12 @@ const TRACKS = {
   ipas: {
     key: "ipas",
     label: "iPAS 資安中級",
-    eyebrow: "iPAS 資訊安全工程師・中級・官方歷屆試題版",
+    eyebrow: "iPAS 資訊安全工程師・中級・官方歷屆試題＋趨勢延伸題",
     title: "資安知識鏈快篩",
-    sub: "題庫取自 iPAS 資訊安全工程師中級歷次「資訊安全防護實務」公告試題（111～114年，共17題題庫池）。每次測驗會隨機抽出12題並打亂順序，按「重新測驗」可再抽一組不同組合。沿著 CIA → Risk → IAM → Control → Defense → Monitoring → Response 知識鏈標示每題所屬節點。",
-    footer: "題目取材自 iPAS 資訊安全工程師中級「資訊安全防護實務」歷次公告試題（111～114年），知識點與陷阱說明為整理後之自撰解析<br>正式應考請以 ipas.org.tw／ipd.nat.gov.tw 公告之官方簡章與試題為準",
+    sub: "題庫取自 iPAS 資訊安全工程師中級歷次公告試題（111～115年，共27題題庫池：17題官方歷屆試題＋10題依2025年最新考試趨勢自製延伸題）。每次測驗隨機抽出15題並打亂順序。沿著 CIA → Risk → IAM → Control → Defense → Monitoring → Response 知識鏈標示每題所屬節點。",
+    footer: "題庫含 iPAS 資訊安全工程師中級歷次公告試題與依最新考試趨勢自製之延伸題，各題出處詳見題目卡片標籤<br>正式應考請以 ipas.org.tw／ipd.nat.gov.tw 公告之官方簡章與試題為準",
     file: "./questions.json",
+    roundSize: 15,
     stages: ["CIA","Risk","IAM","Control","Defense","Monitoring","Response"],
     stageLabels: {}
   },
@@ -425,9 +428,10 @@ const TRACKS = {
     label: "ISC2 CC 入門",
     eyebrow: "ISC2 Certified in Cybersecurity（CC）・依官方考試大綱自製練習題",
     title: "CC 五大領域快篩",
-    sub: "題庫依 ISC2 官方公告之 CC Exam Outline（5大領域，isc2.org 公開文件）自行撰寫的練習題，並非真實考題——ISC2 正式試題受保密協議保護，官方不會對外公開題庫。每次測驗隨機抽題並打亂順序。",
+    sub: "題庫依 ISC2 官方公告之 CC Exam Outline（5大領域，isc2.org 公開文件）自行撰寫的練習題（共25題題庫池），並非真實考題——ISC2 正式試題受保密協議保護，官方不會對外公開題庫。每次測驗隨機抽出15題並打亂順序。",
     footer: "題目依 ISC2 官方 Certified in Cybersecurity (CC) Exam Outline（isc2.org 公開之考試大綱）自行撰寫，僅供練習，非真實試題，亦非 ISC2 官方產品<br>正式應考請以 isc2.org 公告之考試大綱與官方準備資源為準",
     file: "./questions-isc2-cc.json",
+    roundSize: 15,
     stages: ["D1","D2","D3","D4","D5"],
     stageLabels: { D1:"安全原則", D2:"BC/DR/IR", D3:"存取控制", D4:"網路安全", D5:"資安維運" }
   },
@@ -441,6 +445,28 @@ const TRACKS = {
     file: "./questions-aiap.json",
     roundSize: 18,
     stages: ["AI治理","資料處理","機器學習","深度學習","生成式AI","Agent與工具","導入風險"],
+    stageLabels: {}
+  },
+  ccna: {
+    key: "ccna",
+    label: "CCNA 200-301",
+    eyebrow: "Cisco CCNA 200-301（v1.1）・依官方考試大綱自製練習題",
+    title: "CCNA 六大領域快篩",
+    sub: "題庫依 Cisco 官方公開之 CCNA 200-301（v1.1）考試大綱六大領域自行撰寫的練習題，並非真實考題——Cisco 認證考試受保密協議保護，官方不會、也不允許對外公開真實試題。每次測驗隨機抽題並打亂順序。",
+    footer: "題目依 Cisco 官方 CCNA 200-301（v1.1）考試大綱自行撰寫，僅供練習，非真實試題，亦非 Cisco 官方產品<br>正式應考請以 Cisco Learning Network 公告之最新考試大綱與官方教材為準",
+    file: "./questions-ccna.json",
+    stages: ["Network Fundamentals","Network Access","IP Connectivity","IP Services","Security Fundamentals","Automation and Programmability"],
+    stageLabels: { "Network Fundamentals":"網路基礎", "Network Access":"網路存取", "IP Connectivity":"IP連通性", "IP Services":"IP服務", "Security Fundamentals":"資安基礎", "Automation and Programmability":"自動化" }
+  },
+  ipasjr: {
+    key: "ipasjr",
+    label: "iPAS 資安初級",
+    eyebrow: "iPAS 資訊安全工程師・初級・依公開讀書筆記自製練習題",
+    title: "資安初級九大主題快篩",
+    sub: "題庫依 iPAS 資訊安全工程師初級公開讀書筆記整理之9大主題知識點自行撰寫（總論／治理風險法遵／身分存取控制／密碼學／網路通訊安全／威脅攻擊防禦／偵測應變營運持續／系統開發安全／新興科技資安），並非真實考題。每次測驗隨機抽題並打亂順序。",
+    footer: "題目依公開讀書筆記整理知識點自行撰寫，僅供練習，非官方真實試題<br>正式應考請以 iPAS／ipd.nat.gov.tw 公告之最新評鑑範圍與試題為準",
+    file: "./questions-ipas-junior.json",
+    stages: ["總論","治理風險","身分存取","密碼學","網路安全","威脅防禦","應變持續","系統開發","新興科技"],
     stageLabels: {}
   }
 };
